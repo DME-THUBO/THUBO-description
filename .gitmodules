@@ -1,0 +1,6 @@
+[submodule "I_35"]
+	path = I_35
+	url = https://github.com/DME-THUBO/I_35.git
+[submodule "I_36_phh"]
+	path = I_36_phh
+	url = https://github.com/DME-THUBO/I_36_phh.git
