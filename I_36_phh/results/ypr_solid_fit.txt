@@ -1,0 +1,13 @@
+left: YAW Z / PITCH Y / ROLL X; joint slots [1, 2, 3]; PITCH→ROLL axis spacing 90.0→75.0 mm
+  Stage 2 X-direction width: 68.00→44.00 mm; stage 3 Y-direction width: 69.50→44.00 mm; stage 3 X-direction width: 50.00→59.60 mm
+  Stage-2-plus-3 STL volume: 120150.6→103382.0 mm³ (14.0% less)
+  Prior 0.20-mm cap patch: 81 lines, current local Z chords 10.000–10.000 mm (not a global wall minimum)
+  Chassis vs yaw bracket: 31 poses; max 0.000000 mm³; -15° first maximum
+  Feet at inward third-axis Roll (other joints zero): first hit at -4° on 1° grid; max 14455.215 mm³; at limit 204.948 mm³
+right: YAW Z / PITCH Y / ROLL X; joint slots [7, 8, 9]; PITCH→ROLL axis spacing 90.0→75.0 mm
+  Stage 2 X-direction width: 68.00→44.00 mm; stage 3 Y-direction width: 69.50→44.00 mm; stage 3 X-direction width: 50.00→59.60 mm
+  Stage-2-plus-3 STL volume: 120150.6→103382.0 mm³ (14.0% less)
+  Prior 0.20-mm cap patch: 81 lines, current local Z chords 10.000–10.000 mm (not a global wall minimum)
+  Chassis vs yaw bracket: 31 poses; max 0.000000 mm³; -15° first maximum
+  Feet at inward third-axis Roll (other joints zero): first hit at 4° on 1° grid; max 14455.681 mm³; at limit 204.948 mm³
+Chassis vs plate at neutral: 0.000000 mm³

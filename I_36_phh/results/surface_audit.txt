@@ -1,0 +1,276 @@
+FCL triangle-surface audit; no signed solid penetration depths are inferred.
+A hit means triangle surfaces meet/intersect (may be touching or crossing). A no-hit gap is unsigned surface separation, NOT a guarantee of disjoint solids: full containment can be missed and holes/open STL shells (including the motor) do not define reliable interiors.
+Nominal motor mounts are exact named pairs kept in separate groups; a hit even there is not a validation of intended fit. Sampling is discrete, not a swept-volume or joint-limit proof.
+Poses are degrees, unlisted joints zero, root fixed to MJCF default; worst hit pose means most simultaneous surface-hit pairs (first if tied), not greatest penetration.
+Settings: sweep_steps=9, samples=96, seed=36; mujoco=3.11.0, fcl=0.7.0.11, trimesh=5.2.2, numpy=2.5.5
+
+=== baseline: /home/booster/Desktop/vscode/DME_THUBO/THUBO-descriptions/I_36_phh/baseline.xml ===
+Visual geometry (topology flags are diagnostics, not solid validation):
+  B1_OrangePi5_M3.stl: 2,264 triangles, watertight=True, oriented_volume=True
+  D1_driver_tray.stl: 2,528 triangles, watertight=True, oriented_volume=True
+  L1_frame.stl: 17,580 triangles, watertight=True, oriented_volume=True
+  L2_frame.stl: 2,516 triangles, watertight=True, oriented_volume=True
+  L3_frame.stl: 3,176 triangles, watertight=True, oriented_volume=True
+  L4_frame.stl: 3,176 triangles, watertight=True, oriented_volume=True
+  L5_frame.stl: 2,492 triangles, watertight=True, oriented_volume=True
+  L6_integrated_frame.stl: 3,620 triangles, watertight=True, oriented_volume=True
+  N1_front_nameplate.stl: 3,536 triangles, watertight=True, oriented_volume=True
+  P0_I30.stl: 9,302 triangles, watertight=True, oriented_volume=True
+  R1_frame.stl: 17,580 triangles, watertight=True, oriented_volume=True
+  R2_frame.stl: 2,516 triangles, watertight=True, oriented_volume=True
+  R3_frame.stl: 3,176 triangles, watertight=True, oriented_volume=True
+  R4_frame.stl: 3,176 triangles, watertight=True, oriented_volume=True
+  R5_frame.stl: 2,492 triangles, watertight=True, oriented_volume=True
+  R6_integrated_frame.stl: 4,204 triangles, watertight=True, oriented_volume=True
+  T1_battery_tray.stl: 2,468 triangles, watertight=True, oriented_volume=True
+  STS3250_motor.stl: 86,942 triangles, watertight=False, oriented_volume=False
+Comparing 396 pairs of 29 visual parts; fixed torso-vs-torso internals and invisible simulation envelopes/floor are outside scope.
+Joint bounds deg: left_ankle_pitch=[-60.000026, 60.000026], left_ankle_roll=[-30.000013, 30.000013], left_hip_pitch=[-44.999991, 44.999991], left_hip_roll=[-30.000013, 30.000013], left_hip_yaw=[-14.999978, 14.999978], left_knee_pitch=[0.000000, 99.999986], right_ankle_pitch=[-60.000026, 60.000026], right_ankle_roll=[-30.000013, 30.000013], right_hip_pitch=[-44.999991, 44.999991], right_hip_roll=[-30.000013, 30.000013], right_hip_yaw=[-14.999978, 14.999978], right_knee_pitch=[0.000000, 99.999986]
+  zero (1 poses): non-interface hits 0/1 poses, 0 pair-poses, 0 distinct pairs; interface hits 1/1 poses, 24 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; all zero)
+    inter-leg: 0/144 pairs hit; closest no-hit gap 22.000000 mm (L6_integrated_frame / R6_integrated_frame; all zero)
+    interface: nominal housing mount: 10/10 pairs hit; closest no-hit gap none reported
+      1 × L1_frame / motor_L2; first pose: all zero
+      1 × L2_frame / motor_L3; first pose: all zero
+      1 × L3_frame / motor_L4; first pose: all zero
+      1 × L4_frame / motor_L5; first pose: all zero
+      1 × L5_frame / motor_L6; first pose: all zero
+      1 × R1_frame / motor_R2; first pose: all zero
+      1 × R2_frame / motor_R3; first pose: all zero
+      1 × R3_frame / motor_R4; first pose: all zero
+      1 × R4_frame / motor_R5; first pose: all zero
+      1 × R5_frame / motor_R6; first pose: all zero
+    interface: nominal output mount: 12/12 pairs hit; closest no-hit gap none reported
+      1 × L1_frame / motor_L1; first pose: all zero
+      1 × L2_frame / motor_L2; first pose: all zero
+      1 × L3_frame / motor_L3; first pose: all zero
+      1 × L4_frame / motor_L4; first pose: all zero
+      1 × L5_frame / motor_L5; first pose: all zero
+      1 × L6_integrated_frame / motor_L6; first pose: all zero
+      1 × R1_frame / motor_R1; first pose: all zero
+      1 × R2_frame / motor_R2; first pose: all zero
+      1 × R3_frame / motor_R3; first pose: all zero
+      1 × R4_frame / motor_R4; first pose: all zero
+      1 × R5_frame / motor_R5; first pose: all zero
+      1 × R6_integrated_frame / motor_R6; first pose: all zero
+    interface: nominal pelvis housing mount: 2/2 pairs hit; closest no-hit gap none reported
+      1 × P0_I30 / motor_L1; first pose: all zero
+      1 × P0_I30 / motor_R1; first pose: all zero
+    same-leg adjacent: 0/28 pairs hit; closest no-hit gap 1.193745 mm (R1_frame / R2_frame; all zero)
+    same-leg nonadjacent: 0/82 pairs hit; closest no-hit gap 11.594566 mm (R2_frame / motor_R1; all zero)
+    torso: B1_OrangePi5_M3: 0/24 pairs hit; closest no-hit gap 15.400024 mm (B1_OrangePi5_M3 / R1_frame; all zero)
+    torso: D1_driver_tray: 0/24 pairs hit; closest no-hit gap 22.306503 mm (D1_driver_tray / L1_frame; all zero)
+    torso: N1_front_nameplate: 0/24 pairs hit; closest no-hit gap 57.000000 mm (N1_front_nameplate / R1_frame; all zero)
+    torso: P0_I30: 0/22 pairs hit; closest no-hit gap 0.653926 mm (L1_frame / P0_I30; all zero)
+    torso: T1_battery_tray: 0/24 pairs hit; closest no-hit gap 18.831458 mm (R1_frame / T1_battery_tray; all zero)
+  sweep left_ankle_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; left_ankle_pitch=-60.000026)
+  sweep left_ankle_roll (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; left_ankle_roll=-30.000013)
+  sweep left_hip_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; left_hip_pitch=-44.999991)
+  sweep left_hip_roll (9 poses): non-interface hits 4/9 poses, 42 pair-poses, 21 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    peak 16 non-interface pairs at left_hip_roll=-22.500010: L3_frame / R3_frame; L3_frame / motor_R4; L4_frame / R3_frame; L4_frame / R4_frame; L4_frame / R5_frame; L4_frame / motor_R4; L4_frame / motor_R5; L5_frame / R4_frame
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; left_hip_roll=-30.000013)
+  sweep left_hip_yaw (9 poses): non-interface hits 1/9 poses, 1 pair-poses, 1 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    peak 1 non-interface pairs at left_hip_yaw=-14.999978: L6_integrated_frame / R6_integrated_frame
+    closest non-interface no-hit gap: 0.240810 mm (L1_frame / P0_I30; left_hip_yaw=-14.999978)
+  sweep left_knee_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; all zero)
+  sweep right_ankle_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; right_ankle_pitch=-60.000026)
+  sweep right_ankle_roll (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; right_ankle_roll=-30.000013)
+  sweep right_hip_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; right_hip_pitch=-44.999991)
+  sweep right_hip_roll (9 poses): non-interface hits 4/9 poses, 42 pair-poses, 21 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    peak 16 non-interface pairs at right_hip_roll=+22.500010: L3_frame / R3_frame; L3_frame / R4_frame; L3_frame / motor_R4; L4_frame / R4_frame; L4_frame / R5_frame; L4_frame / motor_R5; L5_frame / R4_frame; L5_frame / R5_frame
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; right_hip_roll=-30.000013)
+  sweep right_hip_yaw (9 poses): non-interface hits 1/9 poses, 1 pair-poses, 1 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    peak 1 non-interface pairs at right_hip_yaw=+14.999978: L6_integrated_frame / R6_integrated_frame
+    closest non-interface no-hit gap: 0.240810 mm (P0_I30 / R1_frame; right_hip_yaw=-14.999978)
+  sweep right_knee_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 216 pair-poses
+    closest non-interface no-hit gap: 0.653926 mm (L1_frame / P0_I30; all zero)
+  coupled range corners (native) (20 poses): non-interface hits 7/20 poses, 49 pair-poses, 15 distinct pairs; interface hits 20/20 poses, 480 pair-poses
+    peak 10 non-interface pairs at left_hip_roll=-30.000013, left_hip_yaw=-14.999978, right_hip_roll=+30.000013, right_hip_yaw=+14.999978: L2_frame / R2_frame; L2_frame / motor_R3; L3_frame / R3_frame; L3_frame / motor_R3; L4_frame / R4_frame; L4_frame / motor_R4; R2_frame / motor_L3; R3_frame / motor_L3
+    closest non-interface no-hit gap: 0.240810 mm (L1_frame / P0_I30; left_hip_roll=-30.000013, left_hip_yaw=-14.999978, right_hip_roll=-30.000013, right_hip_yaw=-14.999978)
+  coupled uniform (shared angles, alternate axes zero) (96 poses): non-interface hits 8/96 poses, 10 pair-poses, 5 distinct pairs; interface hits 96/96 poses, 2302 pair-poses
+    peak 2 non-interface pairs at left_ankle_pitch=+10.603533, left_ankle_roll=-29.294761, left_hip_pitch=-10.796363, left_hip_yaw=+1.804060, left_knee_pitch=+83.860820, right_ankle_pitch=+47.708794, right_ankle_roll=-20.635703, right_hip_pitch=+29.566415, right_hip_yaw=-8.180965, right_knee_pitch=+33.745457: L6_integrated_frame / R4_frame; L6_integrated_frame / R5_frame
+    closest non-interface no-hit gap: 0.242206 mm (L1_frame / P0_I30; left_ankle_pitch=+12.414447, left_ankle_roll=-19.711913, left_hip_pitch=+23.698982, left_hip_yaw=-14.963305, left_knee_pitch=+17.790990, right_ankle_pitch=+37.040140, right_ankle_roll=+27.205417, right_hip_pitch=+21.302917, right_hip_yaw=+7.023957, right_knee_pitch=+78.989495)
+  coupled uniform (native all-joint ranges) (96 poses): non-interface hits 22/96 poses, 159 pair-poses, 44 distinct pairs; interface hits 96/96 poses, 2303 pair-poses
+    peak 18 non-interface pairs at left_ankle_pitch=+33.893161, left_ankle_roll=-4.554021, left_hip_pitch=-17.819834, left_hip_roll=+11.656689, left_hip_yaw=+2.607534, left_knee_pitch=+0.509502, right_ankle_pitch=+0.767898, right_ankle_roll=+3.366415, right_hip_pitch=-38.033691, right_hip_roll=+29.745470, right_hip_yaw=+8.231510, right_knee_pitch=+37.530258: L3_frame / R4_frame; L3_frame / motor_R5; L4_frame / R4_frame; L4_frame / R5_frame; L4_frame / R6_integrated_frame; L4_frame / motor_R5; L4_frame / motor_R6; L5_frame / R5_frame
+    closest non-interface no-hit gap: 0.023325 mm (L2_frame / motor_R3; left_ankle_pitch=+51.295245, left_ankle_roll=+27.889168, left_hip_pitch=+39.514263, left_hip_roll=-28.433062, left_hip_yaw=-0.462002, left_knee_pitch=+1.955044, right_ankle_pitch=+31.931520, right_ankle_roll=+18.290673, right_hip_pitch=+30.760381, right_hip_roll=+13.103260, right_hip_yaw=+14.636258, right_knee_pitch=+58.041939)
+  Overall (309 distinct poses): non-interface hits at 47 poses, 304 pair-poses.
+    inter-leg: 46/144 distinct pairs hit at 45 poses (294 pair-poses); closest no-hit gap 0.023325 mm (L2_frame / motor_R3; left_ankle_pitch=+51.295245, left_ankle_roll=+27.889168, left_hip_pitch=+39.514263, left_hip_roll=-28.433062, left_hip_yaw=-0.462002, left_knee_pitch=+1.955044, right_ankle_pitch=+31.931520, right_ankle_roll=+18.290673, right_hip_pitch=+30.760381, right_hip_roll=+13.103260, right_hip_yaw=+14.636258, right_knee_pitch=+58.041939)
+      peak 18 simultaneous pairs at left_ankle_pitch=+33.893161, left_ankle_roll=-4.554021, left_hip_pitch=-17.819834, left_hip_roll=+11.656689, left_hip_yaw=+2.607534, left_knee_pitch=+0.509502, right_ankle_pitch=+0.767898, right_ankle_roll=+3.366415, right_hip_pitch=-38.033691, right_hip_roll=+29.745470, right_hip_yaw=+8.231510, right_knee_pitch=+37.530258
+      26 × L6_integrated_frame / R6_integrated_frame; first pose: left_hip_roll=-22.500010
+      21 × L4_frame / R4_frame; first pose: left_hip_roll=-30.000013
+      17 × L3_frame / R3_frame; first pose: left_hip_roll=-30.000013
+      11 × L3_frame / motor_R4; first pose: left_hip_roll=-30.000013
+      11 × L4_frame / motor_R4; first pose: left_hip_roll=-30.000013
+      11 × L5_frame / R5_frame; first pose: left_hip_roll=-30.000013
+      10 × L2_frame / R2_frame; first pose: left_hip_roll=-30.000013, left_hip_yaw=-14.999978, right_hip_roll=+30.000013, right_hip_yaw=-14.999978
+      10 × L4_frame / R3_frame; first pose: left_hip_roll=-30.000013
+    interface: nominal housing mount: 10/10 distinct pairs hit at 309 poses (3090 pair-poses); closest no-hit gap none reported
+      peak 10 simultaneous pairs at all zero
+      309 × L1_frame / motor_L2; first pose: all zero
+      309 × L2_frame / motor_L3; first pose: all zero
+      309 × L3_frame / motor_L4; first pose: all zero
+      309 × L4_frame / motor_L5; first pose: all zero
+      309 × L5_frame / motor_L6; first pose: all zero
+      309 × R1_frame / motor_R2; first pose: all zero
+      309 × R2_frame / motor_R3; first pose: all zero
+      309 × R3_frame / motor_R4; first pose: all zero
+    interface: nominal output mount: 12/12 distinct pairs hit at 309 poses (3705 pair-poses); closest no-hit gap 0.000000 mm (R6_integrated_frame / motor_R6; left_ankle_pitch=+29.079862, left_ankle_roll=+20.742497, left_hip_pitch=-29.021354, left_hip_yaw=-13.700092, left_knee_pitch=+41.003482, right_ankle_pitch=+27.416652, right_ankle_roll=-4.674542, right_hip_pitch=+21.956995, right_hip_yaw=-4.884053, right_knee_pitch=+30.479295)
+      peak 12 simultaneous pairs at all zero
+      309 × L1_frame / motor_L1; first pose: all zero
+      309 × L2_frame / motor_L2; first pose: all zero
+      309 × L3_frame / motor_L3; first pose: all zero
+      309 × L4_frame / motor_L4; first pose: all zero
+      309 × L5_frame / motor_L5; first pose: all zero
+      309 × R1_frame / motor_R1; first pose: all zero
+      309 × R2_frame / motor_R2; first pose: all zero
+      309 × R3_frame / motor_R3; first pose: all zero
+    interface: nominal pelvis housing mount: 2/2 distinct pairs hit at 309 poses (618 pair-poses); closest no-hit gap none reported
+      peak 2 simultaneous pairs at all zero
+      309 × P0_I30 / motor_L1; first pose: all zero
+      309 × P0_I30 / motor_R1; first pose: all zero
+    same-leg adjacent: 0/28 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 1.190964 mm (L1_frame / L2_frame; left_ankle_pitch=+47.009458, left_ankle_roll=-22.743333, left_hip_pitch=-24.566309, left_hip_roll=-25.632658, left_hip_yaw=+13.042902, left_knee_pitch=+94.701072, right_ankle_pitch=+20.879698, right_ankle_roll=+26.228044, right_hip_pitch=+35.654149, right_hip_roll=+6.403875, right_hip_yaw=+13.817610, right_knee_pitch=+34.660166)
+    same-leg nonadjacent: 0/82 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 4.662946 mm (L6_integrated_frame / motor_L1; left_ankle_pitch=+60.000026, left_ankle_roll=+30.000013, left_hip_pitch=+44.999991, left_hip_roll=+30.000013, left_hip_yaw=+14.999978, left_knee_pitch=+99.999986, right_ankle_pitch=-60.000026, right_ankle_roll=-30.000013, right_hip_pitch=-44.999991, right_hip_roll=-30.000013, right_hip_yaw=-14.999978)
+    torso: B1_OrangePi5_M3: 0/24 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 15.400024 mm (B1_OrangePi5_M3 / R1_frame; left_ankle_pitch=+15.659897, left_ankle_roll=+7.829740, left_hip_pitch=-44.485614, left_hip_roll=-14.693567, left_hip_yaw=-14.766099, left_knee_pitch=+24.827000, right_ankle_pitch=-56.104572, right_ankle_roll=+11.403875, right_hip_pitch=-38.214799, right_hip_roll=+4.661389, right_hip_yaw=+10.537432, right_knee_pitch=+63.039783)
+    torso: D1_driver_tray: 0/24 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 12.691519 mm (D1_driver_tray / L6_integrated_frame; left_ankle_pitch=+60.000026, left_ankle_roll=+30.000013, left_hip_pitch=+44.999991, left_hip_roll=+30.000013, left_hip_yaw=+14.999978, left_knee_pitch=+99.999986, right_ankle_pitch=-60.000026, right_ankle_roll=-30.000013, right_hip_pitch=-44.999991, right_hip_roll=-30.000013, right_hip_yaw=-14.999978)
+    torso: N1_front_nameplate: 0/24 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 53.043767 mm (N1_front_nameplate / R1_frame; right_hip_yaw=-14.999978)
+    torso: P0_I30: 2/22 distinct pairs hit at 3 poses (4 pair-poses); closest no-hit gap 0.240810 mm (L1_frame / P0_I30; left_hip_yaw=-14.999978)
+      peak 2 simultaneous pairs at left_ankle_pitch=+60.000026, left_ankle_roll=+30.000013, left_hip_pitch=+44.999991, left_hip_roll=+30.000013, left_hip_yaw=+14.999978, left_knee_pitch=+99.999986, right_ankle_pitch=+60.000026, right_ankle_roll=+30.000013, right_hip_pitch=+44.999991, right_hip_roll=+30.000013, right_hip_yaw=+14.999978, right_knee_pitch=+99.999986
+      2 × L6_integrated_frame / P0_I30; first pose: left_ankle_pitch=+60.000026, left_ankle_roll=+30.000013, left_hip_pitch=+44.999991, left_hip_roll=+30.000013, left_hip_yaw=+14.999978, left_knee_pitch=+99.999986, right_ankle_pitch=-60.000026, right_ankle_roll=-30.000013, right_hip_pitch=-44.999991, right_hip_roll=-30.000013, right_hip_yaw=-14.999978
+      2 × P0_I30 / R6_integrated_frame; first pose: left_ankle_pitch=-60.000026, left_ankle_roll=-30.000013, left_hip_pitch=-44.999991, left_hip_roll=-30.000013, left_hip_yaw=-14.999978, right_ankle_pitch=+60.000026, right_ankle_roll=+30.000013, right_hip_pitch=+44.999991, right_hip_roll=+30.000013, right_hip_yaw=+14.999978, right_knee_pitch=+99.999986
+    torso: T1_battery_tray: 3/24 distinct pairs hit at 3 poses (6 pair-poses); closest no-hit gap 0.416490 mm (L5_frame / T1_battery_tray; left_ankle_pitch=+60.000026, left_ankle_roll=+30.000013, left_hip_pitch=+44.999991, left_hip_roll=+30.000013, left_hip_yaw=+14.999978, left_knee_pitch=+99.999986, right_ankle_pitch=-60.000026, right_ankle_roll=-30.000013, right_hip_pitch=-44.999991, right_hip_roll=-30.000013, right_hip_yaw=-14.999978)
+      peak 3 simultaneous pairs at left_ankle_pitch=+60.000026, left_ankle_roll=+30.000013, left_hip_pitch=+44.999991, left_hip_roll=+30.000013, left_hip_yaw=+14.999978, left_knee_pitch=+99.999986, right_ankle_pitch=+60.000026, right_ankle_roll=+30.000013, right_hip_pitch=+44.999991, right_hip_roll=+30.000013, right_hip_yaw=+14.999978, right_knee_pitch=+99.999986
+      2 × L6_integrated_frame / T1_battery_tray; first pose: left_ankle_pitch=+60.000026, left_ankle_roll=+30.000013, left_hip_pitch=+44.999991, left_hip_roll=+30.000013, left_hip_yaw=+14.999978, left_knee_pitch=+99.999986, right_ankle_pitch=-60.000026, right_ankle_roll=-30.000013, right_hip_pitch=-44.999991, right_hip_roll=-30.000013, right_hip_yaw=-14.999978
+      2 × R6_integrated_frame / T1_battery_tray; first pose: left_ankle_pitch=-60.000026, left_ankle_roll=-30.000013, left_hip_pitch=-44.999991, left_hip_roll=-30.000013, left_hip_yaw=-14.999978, right_ankle_pitch=+60.000026, right_ankle_roll=+30.000013, right_hip_pitch=+44.999991, right_hip_roll=+30.000013, right_hip_yaw=+14.999978, right_knee_pitch=+99.999986
+      2 × T1_battery_tray / motor_L6; first pose: left_ankle_pitch=+60.000026, left_ankle_roll=+30.000013, left_hip_pitch=+44.999991, left_hip_roll=+30.000013, left_hip_yaw=+14.999978, left_knee_pitch=+99.999986, right_ankle_pitch=-60.000026, right_ankle_roll=-30.000013, right_hip_pitch=-44.999991, right_hip_roll=-30.000013, right_hip_yaw=-14.999978
+
+=== candidate: /home/booster/Desktop/vscode/DME_THUBO/THUBO-descriptions/I_36_phh/thubo_i36_ypy.xml ===
+Visual geometry (topology flags are diagnostics, not solid validation):
+  I36_one_piece_print.stl: 102,320 triangles, watertight=True, oriented_volume=True
+  L1_ypy.stl: 55,006 triangles, watertight=True, oriented_volume=True
+  L2_ypy.stl: 11,634 triangles, watertight=True, oriented_volume=True
+  L3_ypy.stl: 5,156 triangles, watertight=True, oriented_volume=True
+  L4_frame.stl: 3,176 triangles, watertight=True, oriented_volume=True
+  L5_frame.stl: 2,492 triangles, watertight=True, oriented_volume=True
+  L6_integrated_frame.stl: 3,620 triangles, watertight=True, oriented_volume=True
+  R1_ypy.stl: 55,056 triangles, watertight=True, oriented_volume=True
+  R2_ypy.stl: 11,634 triangles, watertight=True, oriented_volume=True
+  R3_ypy.stl: 5,156 triangles, watertight=True, oriented_volume=True
+  R4_frame.stl: 3,176 triangles, watertight=True, oriented_volume=True
+  R5_frame.stl: 2,492 triangles, watertight=True, oriented_volume=True
+  R6_integrated_frame.stl: 4,204 triangles, watertight=True, oriented_volume=True
+  STS3250_motor.stl: 86,942 triangles, watertight=False, oriented_volume=False
+  plate_v1.STL: 1,872 triangles, watertight=True, oriented_volume=True
+Comparing 324 pairs of 26 visual parts; fixed torso-vs-torso internals and invisible simulation envelopes/floor are outside scope.
+Joint bounds deg: left_ankle_pitch=[-60.000026, 60.000026], left_ankle_roll=[-30.000013, 30.000013], left_hip_distal_yaw=[-14.999978, 14.999978], left_hip_pitch=[-44.999991, 44.999991], left_hip_yaw=[-14.999978, 14.999978], left_knee_pitch=[0.000000, 99.999986], right_ankle_pitch=[-60.000026, 60.000026], right_ankle_roll=[-30.000013, 30.000013], right_hip_distal_yaw=[-14.999978, 14.999978], right_hip_pitch=[-44.999991, 44.999991], right_hip_yaw=[-14.999978, 14.999978], right_knee_pitch=[0.000000, 99.999986]
+  zero (1 poses): non-interface hits 0/1 poses, 0 pair-poses, 0 distinct pairs; interface hits 1/1 poses, 22 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; all zero)
+    inter-leg: 0/144 pairs hit; closest no-hit gap 22.000000 mm (L6_integrated_frame / R6_integrated_frame; all zero)
+    interface: nominal housing mount: 10/10 pairs hit; closest no-hit gap none reported
+      1 × L1_frame / motor_L2; first pose: all zero
+      1 × L2_frame / motor_L3; first pose: all zero
+      1 × L3_frame / motor_L4; first pose: all zero
+      1 × L4_frame / motor_L5; first pose: all zero
+      1 × L5_frame / motor_L6; first pose: all zero
+      1 × R1_frame / motor_R2; first pose: all zero
+      1 × R2_frame / motor_R3; first pose: all zero
+      1 × R3_frame / motor_R4; first pose: all zero
+      1 × R4_frame / motor_R5; first pose: all zero
+      1 × R5_frame / motor_R6; first pose: all zero
+    interface: nominal output mount: 12/12 pairs hit; closest no-hit gap none reported
+      1 × L1_frame / motor_L1; first pose: all zero
+      1 × L2_frame / motor_L2; first pose: all zero
+      1 × L3_frame / motor_L3; first pose: all zero
+      1 × L4_frame / motor_L4; first pose: all zero
+      1 × L5_frame / motor_L5; first pose: all zero
+      1 × L6_integrated_frame / motor_L6; first pose: all zero
+      1 × R1_frame / motor_R1; first pose: all zero
+      1 × R2_frame / motor_R2; first pose: all zero
+      1 × R3_frame / motor_R3; first pose: all zero
+      1 × R4_frame / motor_R4; first pose: all zero
+      1 × R5_frame / motor_R5; first pose: all zero
+      1 × R6_integrated_frame / motor_R6; first pose: all zero
+    interface: nominal pelvis housing mount: 0/2 pairs hit; closest no-hit gap 0.700001 mm (I36_chassis / motor_L1; all zero)
+    same-leg adjacent: 0/28 pairs hit; closest no-hit gap 1.193745 mm (L1_frame / L2_frame; all zero)
+    same-leg nonadjacent: 0/82 pairs hit; closest no-hit gap 19.400024 mm (R1_frame / R3_frame; all zero)
+    torso: I36_chassis: 0/22 pairs hit; closest no-hit gap 0.247634 mm (I36_chassis / R1_frame; all zero)
+    torso: plate_v1: 0/24 pairs hit; closest no-hit gap 15.400024 mm (L1_frame / plate_v1; all zero)
+  sweep left_ankle_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; left_ankle_pitch=-60.000026)
+  sweep left_ankle_roll (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; left_ankle_roll=-30.000013)
+  sweep left_hip_distal_yaw (9 poses): non-interface hits 1/9 poses, 1 pair-poses, 1 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    peak 1 non-interface pairs at left_hip_distal_yaw=-14.999978: L6_integrated_frame / R6_integrated_frame
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; left_hip_distal_yaw=-14.999978)
+  sweep left_hip_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; left_hip_pitch=-44.999991)
+  sweep left_hip_yaw (9 poses): non-interface hits 1/9 poses, 1 pair-poses, 1 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    peak 1 non-interface pairs at left_hip_yaw=-14.999978: L6_integrated_frame / R6_integrated_frame
+    closest non-interface no-hit gap: 0.210024 mm (I36_chassis / L1_frame; left_hip_yaw=+11.249983)
+  sweep left_knee_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; all zero)
+  sweep right_ankle_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; right_ankle_pitch=-60.000026)
+  sweep right_ankle_roll (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; right_ankle_roll=-30.000013)
+  sweep right_hip_distal_yaw (9 poses): non-interface hits 1/9 poses, 1 pair-poses, 1 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    peak 1 non-interface pairs at right_hip_distal_yaw=+14.999978: L6_integrated_frame / R6_integrated_frame
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; right_hip_distal_yaw=-14.999978)
+  sweep right_hip_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; right_hip_pitch=-44.999991)
+  sweep right_hip_yaw (9 poses): non-interface hits 1/9 poses, 1 pair-poses, 1 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    peak 1 non-interface pairs at right_hip_yaw=+14.999978: L6_integrated_frame / R6_integrated_frame
+    closest non-interface no-hit gap: 0.210498 mm (I36_chassis / R1_frame; right_hip_yaw=-11.249983)
+  sweep right_knee_pitch (9 poses): non-interface hits 0/9 poses, 0 pair-poses, 0 distinct pairs; interface hits 9/9 poses, 198 pair-poses
+    closest non-interface no-hit gap: 0.247634 mm (I36_chassis / R1_frame; all zero)
+  coupled range corners (native) (20 poses): non-interface hits 6/20 poses, 6 pair-poses, 1 distinct pairs; interface hits 20/20 poses, 440 pair-poses
+    peak 1 non-interface pairs at left_hip_distal_yaw=-14.999978, left_hip_yaw=-14.999978, right_hip_distal_yaw=-14.999978, right_hip_yaw=+14.999978: L6_integrated_frame / R6_integrated_frame
+    closest non-interface no-hit gap: 0.211944 mm (I36_chassis / L1_frame; left_hip_distal_yaw=-14.999978, left_hip_yaw=+14.999978, right_hip_distal_yaw=-14.999978, right_hip_yaw=-14.999978)
+  coupled uniform (shared angles, alternate axes zero) (96 poses): non-interface hits 8/96 poses, 12 pair-poses, 7 distinct pairs; interface hits 96/96 poses, 2111 pair-poses
+    peak 4 non-interface pairs at left_ankle_pitch=+13.783421, left_ankle_roll=+11.526980, left_hip_pitch=+33.239696, left_hip_yaw=+3.825072, left_knee_pitch=+20.601723, right_ankle_pitch=-34.610126, right_ankle_roll=-21.714161, right_hip_pitch=+31.048096, right_hip_yaw=-14.070703, right_knee_pitch=+61.016116: L5_frame / R6_integrated_frame; L5_frame / motor_R6; L6_integrated_frame / R6_integrated_frame; R6_integrated_frame / motor_L6
+    closest non-interface no-hit gap: 0.201136 mm (I36_chassis / R1_frame; left_ankle_pitch=+10.603533, left_ankle_roll=-29.294761, left_hip_pitch=-10.796363, left_hip_yaw=+1.804060, left_knee_pitch=+83.860820, right_ankle_pitch=+47.708794, right_ankle_roll=-20.635703, right_hip_pitch=+29.566415, right_hip_yaw=-8.180965, right_knee_pitch=+33.745457)
+  coupled uniform (native all-joint ranges) (96 poses): non-interface hits 8/96 poses, 10 pair-poses, 4 distinct pairs; interface hits 96/96 poses, 2112 pair-poses
+    peak 2 non-interface pairs at left_ankle_pitch=-51.119853, left_ankle_roll=+17.152031, left_hip_distal_yaw=+13.865742, left_hip_pitch=-1.055904, left_hip_yaw=-7.896182, left_knee_pitch=+96.939492, right_ankle_pitch=-17.629923, right_ankle_roll=-27.745573, right_hip_distal_yaw=-13.597778, right_hip_pitch=-19.895640, right_hip_yaw=-4.994437, right_knee_pitch=+89.512584: L6_integrated_frame / R6_integrated_frame; R6_integrated_frame / motor_L6
+    closest non-interface no-hit gap: 0.005149 mm (L6_integrated_frame / R5_frame; left_ankle_pitch=+37.128180, left_ankle_roll=-22.937359, left_hip_distal_yaw=+13.445697, left_hip_pitch=-44.736251, left_hip_yaw=+8.999872, left_knee_pitch=+10.516596, right_ankle_pitch=-38.155036, right_ankle_roll=-0.952330, right_hip_distal_yaw=-1.233158, right_hip_pitch=-36.297190, right_hip_yaw=+7.115303, right_knee_pitch=+26.738618)
+  Overall (309 distinct poses): non-interface hits at 26 poses, 32 pair-poses.
+    inter-leg: 9/144 distinct pairs hit at 26 poses (32 pair-poses); closest no-hit gap 0.005149 mm (L6_integrated_frame / R5_frame; left_ankle_pitch=+37.128180, left_ankle_roll=-22.937359, left_hip_distal_yaw=+13.445697, left_hip_pitch=-44.736251, left_hip_yaw=+8.999872, left_knee_pitch=+10.516596, right_ankle_pitch=-38.155036, right_ankle_roll=-0.952330, right_hip_distal_yaw=-1.233158, right_hip_pitch=-36.297190, right_hip_yaw=+7.115303, right_knee_pitch=+26.738618)
+      peak 4 simultaneous pairs at left_ankle_pitch=+13.783421, left_ankle_roll=+11.526980, left_hip_pitch=+33.239696, left_hip_yaw=+3.825072, left_knee_pitch=+20.601723, right_ankle_pitch=-34.610126, right_ankle_roll=-21.714161, right_hip_pitch=+31.048096, right_hip_yaw=-14.070703, right_knee_pitch=+61.016116
+      22 × L6_integrated_frame / R6_integrated_frame; first pose: left_hip_distal_yaw=-14.999978
+      2 × L5_frame / R6_integrated_frame; first pose: left_ankle_pitch=+13.783421, left_ankle_roll=+11.526980, left_hip_pitch=+33.239696, left_hip_yaw=+3.825072, left_knee_pitch=+20.601723, right_ankle_pitch=-34.610126, right_ankle_roll=-21.714161, right_hip_pitch=+31.048096, right_hip_yaw=-14.070703, right_knee_pitch=+61.016116
+      2 × R6_integrated_frame / motor_L6; first pose: left_ankle_pitch=+13.783421, left_ankle_roll=+11.526980, left_hip_pitch=+33.239696, left_hip_yaw=+3.825072, left_knee_pitch=+20.601723, right_ankle_pitch=-34.610126, right_ankle_roll=-21.714161, right_hip_pitch=+31.048096, right_hip_yaw=-14.070703, right_knee_pitch=+61.016116
+      1 × L3_frame / R6_integrated_frame; first pose: left_ankle_pitch=+20.282247, left_ankle_roll=+3.863658, left_hip_pitch=+28.653980, left_hip_yaw=+7.829403, left_knee_pitch=+98.381022, right_ankle_pitch=+50.462455, right_ankle_roll=+23.548643, right_hip_pitch=-28.162692, right_hip_yaw=-8.966808, right_knee_pitch=+93.419593
+      1 × L4_frame / R4_frame; first pose: left_ankle_pitch=+6.420997, left_ankle_roll=+20.329667, left_hip_pitch=+33.677445, left_hip_yaw=+5.341018, left_knee_pitch=+40.223786, right_ankle_pitch=-1.821723, right_ankle_roll=+21.294677, right_hip_pitch=+34.846141, right_hip_yaw=-14.906521, right_knee_pitch=+21.361746
+      1 × L4_frame / R6_integrated_frame; first pose: left_ankle_pitch=-46.657515, left_ankle_roll=+14.262808, left_hip_distal_yaw=+12.745838, left_hip_pitch=+12.097418, left_hip_yaw=+9.398095, left_knee_pitch=+21.113880, right_ankle_pitch=+20.039973, right_ankle_roll=+25.472541, right_hip_distal_yaw=+2.373750, right_hip_pitch=-26.798827, right_hip_yaw=-14.548127, right_knee_pitch=+62.320274
+      1 × L5_frame / motor_R6; first pose: left_ankle_pitch=+13.783421, left_ankle_roll=+11.526980, left_hip_pitch=+33.239696, left_hip_yaw=+3.825072, left_knee_pitch=+20.601723, right_ankle_pitch=-34.610126, right_ankle_roll=-21.714161, right_hip_pitch=+31.048096, right_hip_yaw=-14.070703, right_knee_pitch=+61.016116
+      1 × L6_integrated_frame / R4_frame; first pose: left_ankle_pitch=+10.603533, left_ankle_roll=-29.294761, left_hip_pitch=-10.796363, left_hip_yaw=+1.804060, left_knee_pitch=+83.860820, right_ankle_pitch=+47.708794, right_ankle_roll=-20.635703, right_hip_pitch=+29.566415, right_hip_yaw=-8.180965, right_knee_pitch=+33.745457
+    interface: nominal housing mount: 10/10 distinct pairs hit at 309 poses (3090 pair-poses); closest no-hit gap none reported
+      peak 10 simultaneous pairs at all zero
+      309 × L1_frame / motor_L2; first pose: all zero
+      309 × L2_frame / motor_L3; first pose: all zero
+      309 × L3_frame / motor_L4; first pose: all zero
+      309 × L4_frame / motor_L5; first pose: all zero
+      309 × L5_frame / motor_L6; first pose: all zero
+      309 × R1_frame / motor_R2; first pose: all zero
+      309 × R2_frame / motor_R3; first pose: all zero
+      309 × R3_frame / motor_R4; first pose: all zero
+    interface: nominal output mount: 12/12 distinct pairs hit at 309 poses (3707 pair-poses); closest no-hit gap 0.000000 mm (L6_integrated_frame / motor_L6; left_ankle_pitch=+36.529682, left_ankle_roll=+3.411045, left_hip_pitch=+37.969788, left_hip_yaw=-2.201977, left_knee_pitch=+52.979740, right_ankle_pitch=+24.919459, right_ankle_roll=+9.605643, right_hip_pitch=+24.210184, right_hip_yaw=-6.690554, right_knee_pitch=+45.534608)
+      peak 12 simultaneous pairs at all zero
+      309 × L1_frame / motor_L1; first pose: all zero
+      309 × L2_frame / motor_L2; first pose: all zero
+      309 × L3_frame / motor_L3; first pose: all zero
+      309 × L4_frame / motor_L4; first pose: all zero
+      309 × L5_frame / motor_L5; first pose: all zero
+      309 × R1_frame / motor_R1; first pose: all zero
+      309 × R2_frame / motor_R2; first pose: all zero
+      309 × R3_frame / motor_R3; first pose: all zero
+    interface: nominal pelvis housing mount: 0/2 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 0.700001 mm (I36_chassis / motor_L1; all zero)
+    same-leg adjacent: 0/28 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 1.190965 mm (R1_frame / R2_frame; left_ankle_pitch=+31.152188, left_ankle_roll=-17.414780, left_hip_distal_yaw=-11.256843, left_hip_pitch=-28.591222, left_hip_yaw=-7.697296, left_knee_pitch=+50.355906, right_ankle_pitch=+14.350323, right_ankle_roll=+28.428931, right_hip_distal_yaw=-10.896224, right_hip_pitch=+3.530631, right_hip_yaw=+3.535330, right_knee_pitch=+23.287354)
+    same-leg nonadjacent: 0/82 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 13.209979 mm (R1_frame / R3_frame; left_ankle_pitch=+8.068984, left_ankle_roll=+23.758468, left_hip_pitch=-11.578539, left_hip_yaw=+7.195119, left_knee_pitch=+56.099083, right_ankle_pitch=-44.419692, right_ankle_roll=-18.513683, right_hip_pitch=+31.439569, right_hip_yaw=+12.282404, right_knee_pitch=+73.026014)
+    torso: I36_chassis: 0/22 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 0.200638 mm (I36_chassis / R1_frame; left_ankle_pitch=-20.088451, left_ankle_roll=-1.926111, left_hip_distal_yaw=+14.780921, left_hip_pitch=-11.235141, left_hip_yaw=-4.013168, left_knee_pitch=+62.207379, right_ankle_pitch=+50.852140, right_ankle_roll=+10.862802, right_hip_distal_yaw=-5.904827, right_hip_pitch=+2.797247, right_hip_yaw=-8.080453, right_knee_pitch=+81.461869)
+    torso: plate_v1: 0/24 distinct pairs hit at 0 poses (0 pair-poses); closest no-hit gap 15.400024 mm (L1_frame / plate_v1; left_ankle_pitch=+57.017403, left_ankle_roll=-5.289314, left_hip_pitch=-44.915269, left_hip_yaw=+11.517084, left_knee_pitch=+91.954121, right_ankle_pitch=-17.802252, right_ankle_roll=+1.094473, right_hip_pitch=-42.823596, right_hip_yaw=+6.432664, right_knee_pitch=+43.715206)

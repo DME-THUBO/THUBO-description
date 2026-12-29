@@ -1,0 +1,2 @@
+STEP: 1 valid solid, 6040.277 mm^3, bbox (24.55, 28.0, 31.0) mm
+STL: watertight, 796 triangles, 6040.061 mm^3, bbox (24.55, 28.0, 31.0) mm

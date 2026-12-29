@@ -1,0 +1,20 @@
+Perimeter registration error from four measured hole centers: 0.00000 mm
+Chassis x plate, Boolean overlap: 0.000000 mm³
+left: yaw → pitch → distal yaw; ranges (deg) [[-15.0, 15.0], [-45.0, 45.0], [-15.0, 15.0]]
+I36_chassis x L1_frame: 17 poses; max 0.000000 mm³ at [0.0, 0.0, 0.0] deg
+L1_frame x L2_frame: 17 poses; max 0.000000 mm³ at [0.0, 0.0, 0.0] deg
+L1_frame x L3_frame: 289 poses; max 0.000000 mm³ at [0.0, 0.0, 0.0] deg
+L2_frame x L3_frame: 17 poses; max 0.000000 mm³ at [0.0, 0.0, 0.0] deg
+right: yaw → pitch → distal yaw; ranges (deg) [[-15.0, 15.0], [-45.0, 45.0], [-15.0, 15.0]]
+I36_chassis x R1_frame: 17 poses; max 0.000000 mm³ at [0.0, 0.0, 0.0] deg
+R1_frame x R2_frame: 17 poses; max 0.000000 mm³ at [0.0, 0.0, 0.0] deg
+R1_frame x R3_frame: 289 poses; max 0.000000 mm³ at [0.0, 0.0, 0.0] deg
+R2_frame x R3_frame: 17 poses; max 0.000000 mm³ at [0.0, 0.0, 0.0] deg
+Foot x foot with left_hip_yaw=-14° alone: 0.000000 mm³
+Foot x foot with left_hip_yaw=-15° alone: 9.111913 mm³
+Foot x foot with left_hip_distal_yaw=-14° alone: 0.000000 mm³
+Foot x foot with left_hip_distal_yaw=-15° alone: 9.111913 mm³
+Foot x foot with right_hip_yaw=+14° alone: 0.000000 mm³
+Foot x foot with right_hip_yaw=+15° alone: 9.111913 mm³
+Foot x foot with right_hip_distal_yaw=+14° alone: 0.000000 mm³
+Foot x foot with right_hip_distal_yaw=+15° alone: 9.111913 mm³
