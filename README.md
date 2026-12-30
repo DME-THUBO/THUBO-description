@@ -1,18 +1,36 @@
-# THUBO robot descriptions
+# THUBO Robot Descriptions
 
-This repository stores robot model-description snapshots as ordinary directories. Each model keeps its own XML, meshes, scripts, and validation notes together.
+This repository contains two MuJoCo models and one shared joint-control panel.
 
-## Models
+## Axis order
 
-- `I_35/` — original reference description; frozen snapshot, no planned edits.
-- `I_36_phh/` — actively evolving I36 engineering prototype. Keep changes in this folder and review them in pull requests.
+- **I_35 — YRP:** Yaw → Roll → Pitch.
+- **I_36_phh — YPR:** Yaw → Pitch → Roll.
 
-The current I36 Yaw–Pitch–Roll prototype is for engineering inspection only. Its sampled inward-roll footplate interference means it is not cleared for fabrication or deployment. See `I_36_phh/README.md` before use.
+Both models have 12 joints, but the second and third axes are swapped. Joint and actuator IDs therefore differ; the shared panel resolves each model’s actual joint names and actuator mapping.
 
-## Clone
+## MuJoCo screenshots
+
+**I_35 (YRP)**
+
+![I_35 MuJoCo model](I_35.png)
+
+**I_36_phh (YPR)**
+
+![I_36_phh MuJoCo model](I_36_phh.png)
+
+## Open the model and shared panel
+
+From this directory, run one command at a time:
 
 ```bash
-git clone https://github.com/DME-THUBO/THUBO-description.git
+unset MUJOCO_GL
+python view_model.py --model I_35/RAINBOW_v2.xml
 ```
 
-No submodules are used; both model folders are included directly in this repository.
+```bash
+unset MUJOCO_GL
+python view_model.py --model I_36_phh/thubo_i36_ypr.xml
+```
+
+The degree sliders set MuJoCo joint poses for visual inspection; they do not send commands to hardware.
