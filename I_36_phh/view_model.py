@@ -13,9 +13,9 @@ import mujoco as mj
 import mujoco.viewer
 import numpy as np
 
-XML = Path(__file__).resolve().with_name("thubo_i36_ypy.xml")
+DEFAULT_XML = Path(__file__).resolve().with_name("thubo_i36_ypr.xml")
 FEET = ("L6_integrated_frame", "R6_integrated_frame")
-AXES = {"hip_yaw": "YAW", "hip_pitch": "PITCH", "hip_distal_yaw": "DIST YAW",
+AXES = {"hip_yaw": "HIP YAW", "hip_pitch": "HIP PITCH", "hip_roll": "HIP ROLL",
         "knee_pitch": "KNEE", "ankle_pitch": "ANK P", "ankle_roll": "ANK R"}
 
 
@@ -163,10 +163,15 @@ class JointPanel:
 
 def main():
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--model", type=Path, default=DEFAULT_XML,
+                        help="I36 MJCF to control (defaults to thubo_i36_ypr.xml)")
     parser.add_argument("--trace", action="store_true", help="log changed joint angles for UI acceptance testing")
     parser.add_argument("--require-overlap", action="store_true", help="fail if optional exact STL overlap support is unavailable")
     args = parser.parse_args()
-    model = mj.MjModel.from_xml_path(str(XML))
+    xml = args.model.expanduser().resolve()
+    if not xml.is_file():
+        parser.error(f"I36 MJCF not found: {xml}")
+    model = mj.MjModel.from_xml_path(str(xml))
     data = mj.MjData(model)
     fixed_root = data.qpos[:7].copy()
     joints = joints_in_index_order(model)
@@ -179,7 +184,7 @@ def main():
     show_labels = True
     foot_volume = None
     try:
-        overlap = FootOverlap(model, data, XML)
+        overlap = FootOverlap(model, data, xml)
     except ImportError:
         if args.require_overlap:
             raise
@@ -214,8 +219,8 @@ def main():
             if command is not None:
                 angles = model.qpos0[qpos_ids].copy()
                 if command == ord("K"):
-                    j = model.joint("left_hip_distal_yaw")
-                    angles[qpos_ids.index(int(j.qposadr[0]))] = j.range[0]
+                    j = model.joint("left_hip_roll")
+                    angles[qpos_ids.index(int(j.qposadr[0]))] = np.deg2rad(-4.)
                 panel.set_angles(angles)
             with viewer.lock():
                 data.qpos[:7] = fixed_root

@@ -4,9 +4,11 @@
 
 **仅用于装配与运动检查，不可直接打印装机、部署或训练。** [YPR MJCF](thubo_i36_ypr.xml) 和六件 `_ypr` STL 独立于旧 YPY。双腿前三轴局部方向为 Z/Y/X；左髋 Roll 是 `J3/A2`，右髋 Roll 是 `J9/A8`。`J0` 仍为浮动根，舵机标签使用实际零起索引 `J1–J12/A0–A11`，不代表硬件总线地址。
 
-### 原生 MuJoCo 操作
+### MuJoCo 大模型与独立关节面板
 
-运行 `python view_native.py`，无需独立角度面板。右侧 **Control** 在运行时写入位置目标；暂停（左侧 **Pause** 或空格）后用右侧 **Joint** 直接摆姿态，两处单位都是 rad。仅演示副本改用位置执行器，并将根部约束到 world；源 MJCF 保留力矩接口，未更改部署控制。只给 12 颗舵机外壳加标签。见 [实拖截图](results/ypr_native_control.png) 和 [12 通道检查](results/ypr_native_check.txt)。
+运行 `python view_model.py` 会同时打开 MuJoCo 大模型和**独立的 I36 Joint Control 面板**；该面板的 12 个角度滑块控制同一 MuJoCo 实例，单位为度，直接设置关节姿态，不积分物理。标签只贴在舵机外壳，写明显示序号 `#`、真实 joint ID `J` 与 actuator ID `A`。面板按钮 `Reset angles` 归零，`Foot clash example` 载入左髋 Roll −4° 的离散碰撞样例。若需要原生右侧控件，则运行 `python view_native.py`：在运行状态用 **Control** 写位置目标，暂停后用 **Joint** 设姿态，单位 rad；该演示副本才使用位置执行器，源 MJCF 仍保留部署用力矩接口。实际独立面板见 [截图](results/joint_control_panel.png)。
+
+若未安装 `manifold3d` 和 `trimesh`，独立面板仍可调角度，但状态栏显示未测足板实体交叠。显式选择模型：`python view_model.py --model thubo_i36_ypr.xml`。见 [原生 Control 实测](results/ypr_native_control.png) 和 [12 通道检查](results/ypr_native_check.txt)。
 
 ### 紧凑连接件与校核
 
@@ -18,6 +20,7 @@
 在本目录用项目 MuJoCo Python 环境运行；几何脚本另需 numpy、trimesh、manifold3d、python-fcl、scipy、shapely、rtree。构建脚本还使用共享技能的 build123d 环境。
 
 ```bash
+python view_model.py
 python view_native.py --check
 python view_assembly.py --check
 python view_assembly.py --exploded
